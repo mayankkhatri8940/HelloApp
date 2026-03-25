@@ -1,18 +1,16 @@
 package org.example;
 public class Main {
     static void main(String[] args) {
-        StringBuilder namesBuilder = new StringBuilder();
         if (args.length == 0) {
-            namesBuilder.append("World");
-        } else {
-            for (String name : args) {
-                if (namesBuilder.length() > 0) {
-                    namesBuilder.append(", ");
-                }
-                namesBuilder.append(name);
-            }
+            System.out.println("Hello, World!");
+            return;
         }
-        System.out.println("Hello, " + namesBuilder + "!");
+        StringBuilder nameBuilder = new StringBuilder();
+        for (String name : args) {
+            nameBuilder.append(name).append(", ");
+        }
+        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+        System.out.println("Hello, " + names + "!");
     }
 }
 
