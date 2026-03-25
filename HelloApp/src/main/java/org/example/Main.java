@@ -1,15 +1,18 @@
 package org.example;
-
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 public class Main {
     static void main(String[] args) {
-        String name;
-        if(args.length>0){
-            name=String.join(", ",args);
-        }else{
-            name="World";
+        StringBuilder namesBuilder = new StringBuilder();
+        if (args.length == 0) {
+            namesBuilder.append("World");
+        } else {
+            for (String name : args) {
+                if (namesBuilder.length() > 0) {
+                    namesBuilder.append(", ");
+                }
+                namesBuilder.append(name);
+            }
         }
-        System.out.println("Hello, " +name + "!");
+        System.out.println("Hello, " + namesBuilder + "!");
     }
 }
+
