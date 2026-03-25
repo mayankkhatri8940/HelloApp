@@ -5,12 +5,9 @@ public class Main {
             System.out.println("Hello, World!");
             return;
         }
-        StringBuilder nameBuilder = new StringBuilder();
-        for (String name : args) {
-            nameBuilder.append(name).append(", ");
-        }
-        String names = nameBuilder.substring(0, nameBuilder.length() - 2);
+        String names = String.join(", ", args);
         System.out.println("Hello, " + names + "!");
     }
 }
+
 
